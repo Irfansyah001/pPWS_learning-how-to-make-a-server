@@ -31,3 +31,25 @@
             const lokasi = $('#lokasi').val(); // Ambil nilai dari input lokasi
             // Buat URL API dengan lokasi yang dimasukkan
             const urlapi = `http://api.weatherapi.com/v1/current.json?key=47cdb2ff77cd4a27b0c20656250710&q=${lokasi}&aqi=no`;
+
+            // Kirim permintaan AJAX ke API
+            $.ajax({
+                url: urlapi, // URL tujuan
+                method: "GET", // Metode GET
+                success: function(data) { // Jika berhasil
+                    $('#suhu').text(data.current.temp_c + " °C"); // Tampilkan suhu
+                    $('#kelembapan').text(data.current.humidity + " %"); // Tampilkan kelembapan
+                    $('#negara').text(data.location.country); // Tampilkan negara
+                    $('#provinsi').text(data.location.region); // Tampilkan provinsi/region
+                    $('#kecamatan').text(data.location.name); // Tampilkan nama kota/kecamatan
+                    $('#longitude').text(data.location.lon); // Tampilkan longitude
+                    $('#latitude').text(data.location.lat); // Tampilkan latitude
+                },
+                error: function(error) { // Jika gagal
+                    alert("Lokasi tidak ditemukan atau terjadi kesalahan."); // Tampilkan pesan error
+                }
+            });
+        });
+    </script>
+</body>
+</html>
