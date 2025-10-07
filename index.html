@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8"> <!-- Set karakter encoding ke UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Agar tampilan responsif di perangkat mobile -->
+    <title>Cuaca</title> <!-- Judul halaman -->
 </head>
 <body>
-    
-</body>
-</html>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> <!-- Memuat library jQuery -->
+
+    <label for="lokasi">Lokasi:</label> <!-- Label untuk input lokasi -->
+    <input type="text" id="lokasi" placeholder="Masukkan lokasi"> <!-- Input untuk mengetik nama lokasi -->
+    <button id="getCuaca">GET</button> <!-- Tombol untuk mengambil data cuaca -->
+    <hr> <!-- Garis pemisah -->
