@@ -24,3 +24,10 @@
         <div>Longitude = <span id="longitude"></span></div> <!-- Tempat menampilkan longitude -->
         <div>Latitude = <span id="latitude"></span></div> <!-- Tempat menampilkan latitude -->
     </div>
+
+        <script>
+        // Ketika tombol GET diklik
+        $('#getCuaca').click(function() {
+            const lokasi = $('#lokasi').val(); // Ambil nilai dari input lokasi
+            // Buat URL API dengan lokasi yang dimasukkan
+            const urlapi = `http://api.weatherapi.com/v1/current.json?key=47cdb2ff77cd4a27b0c20656250710&q=${lokasi}&aqi=no`;
